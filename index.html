@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repo Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="repos-container">
+        <header class="app-header">
+            <div class="header-top">
+                <button id="theme-toggle" class="theme-toggle" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+            <h1><i class="fa-brands fa-github"></i> Repo Explorer</h1>
+            <p>Find and explore GitHub repositories instantly</p>
+        </header>
+        
+        <div class="get-repos">
+            <div class="input-group">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Enter GitHub username" id="github-input" spellcheck="false" autocomplete="off">
+            </div>
+            <button class="get-button" id="get-btn"><span>Search</span><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div class="search-history" id="search-history">
+            <!-- Recent searches chips will appear here -->
+        </div>
+        
+        <div class="user-profile" id="user-profile">
+            <!-- User profile info will be loaded here -->
+        </div>
+
+        <div class="repo-controls" id="repo-controls" style="display: none;">
+            <div class="control-group">
+                <i class="fa-solid fa-filter"></i>
+                <select id="filter-lang">
+                    <option value="all">All Languages</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <i class="fa-solid fa-sort"></i>
+                <select id="sort-repos">
+                    <option value="recent">Recently Updated</option>
+                    <option value="stars">Most Stars</option>
+                    <option value="name">Alphabetical</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="show-data" id="show-data">
+            <div class="empty-state">
+                <i class="fa-brands fa-github-alt"></i>
+                <p>Waiting for a username...</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
